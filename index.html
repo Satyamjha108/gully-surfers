@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Gully Surfers — Indian Street 3D Endless Runner by Satyam Jha. Dodge BEST buses, auto-rickshaws & police barricades across Mumbai, Old Delhi & Jaipur."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f97316'/%3E%3Cstop offset='100%25' stop-color='%23eab308'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='system-ui,sans-serif' font-size='30' font-weight='900' text-anchor='middle' fill='%230f172a'%3E%E2%82%B9%3C/text%3E%3C/svg%3E"
+    />
+    <title>GULLY SURFERS — India Street Dash</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- 3D WebGL Canvas Mount -->
+      <div id="game-stage" aria-label="3D Indian street runner canvas"></div>
+
+      <!-- Stumble Warning Vignette -->
+      <div id="stumble-vignette" aria-hidden="true"></div>
+
+      <!-- Cinematic Intro Splash -->
+      <div id="intro-splash" role="button" tabindex="0" aria-label="Enter Gully Surfers">
+        <div class="intro-glow" aria-hidden="true"></div>
+        <div class="intro-content">
+          <div class="intro-badge">🇮🇳 INDIA STREET EDITION</div>
+          <div class="intro-kicker">MADE BY SATYAM JHA</div>
+          <h1 class="intro-title">GULLY SURFERS</h1>
+          <p class="intro-sub">Mumbai · Old Delhi · Jaipur</p>
+          <div class="intro-tap">TAP ANYWHERE TO ENTER</div>
+        </div>
+      </div>
+
+      <!-- Top Persistent Currency & Utility Bar (Menu) -->
+      <header id="menu-overlay" class="hud-overlay">
+        <div class="top-bar">
+          <div class="brand-chip">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <div>
+              <div class="brand-title">GULLY SURFERS</div>
+              <div class="brand-sub">BY SATYAM JHA</div>
+            </div>
+          </div>
+
+          <div class="currency-group">
+            <div class="pill-stat" title="High Score">
+              <span aria-hidden="true">🏆</span>
+              <span id="menu-highscore">0</span>
+            </div>
+            <div class="pill-stat coin" title="Rupee Coins">
+              <span aria-hidden="true">₹</span>
+              <span id="menu-coins">0</span>
+            </div>
+            <div class="pill-stat key" title="Chai Keys">
+              <span aria-hidden="true">🔑</span>
+              <span id="menu-keys">0</span>
+            </div>
+            <button
+              id="btn-audio-toggle"
+              class="icon-btn"
+              type="button"
+              aria-label="Toggle sound and music"
+            >
+              🔊
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-center-spacer">
+          <div class="sector-picker" role="group" aria-label="Choose starting Indian street">
+            <button type="button" class="sector-chip" data-sector="mumbai">
+              🌊 Mumbai Bazaar
+            </button>
+            <button type="button" class="sector-chip" data-sector="delhi">
+              🕌 Old Delhi
+            </button>
+            <button type="button" class="sector-chip" data-sector="jaipur">
+              🏰 Jaipur Cyber
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-bottom">
+          <div class="menu-actions-row">
+            <button id="btn-open-shop" class="glass-btn" type="button">
+              🛒 Bazaar &amp; Crew
+            </button>
+            <button id="btn-open-missions" class="glass-btn" type="button">
+              🎯 Missions (<span id="menu-mult">1×</span>)
+            </button>
+          </div>
+
+          <button id="btn-play" class="play-cta" type="button">
+            <span class="play-cta-main">TAP TO RUN</span>
+            <span class="play-cta-hint">Swipe or Arrow/WASD · Space for Board</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live In-Run HUD -->
+      <section id="run-hud" class="run-hud hidden" aria-label="Game status">
+        <div class="run-top-bar">
+          <div class="run-left-stats">
+            <button
+              id="btn-pause"
+              class="icon-btn"
+              type="button"
+              aria-label="Pause game"
+            >
+              ⏸
+            </button>
+            <div class="sector-badge">
+              <span id="hud-sector">Mumbai Bazaar</span>
+              <span id="hud-distance">0m</span>
+            </div>
+          </div>
+
+          <div class="run-score-stack">
+            <div class="score-row">
+              <span id="hud-mult" class="mult-badge">1×</span>
+              <span id="hud-score" class="score-value">0</span>
+            </div>
+            <div class="coin-row">
+              <span class="coin-pill">₹ <strong id="hud-coins">0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="hud-toast" class="hud-toast hidden" role="status" aria-live="polite"></div>
+
+        <div id="hud-powerups" class="powerups-stack"></div>
+
+        <div class="run-bottom-bar">
+          <button
+            id="btn-hoverboard"
+            class="board-trigger"
+            type="button"
+            aria-label="Activate Desi Hoverboard"
+          >
+            <span class="board-icon" aria-hidden="true">🛹</span>
+            <span class="board-label">BOARD</span>
+            <span id="hud-boards-count" class="board-count">3</span>
+          </button>
+
+          <div class="controls-hint-pill" aria-hidden="true">
+            <span>⬅️ ➡️ Lane</span>
+            <span>⬆️ Jump</span>
+            <span>⬇️ Roll / Fast-Fall</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Native Modal Dialogs -->
+      <dialog id="pause-dialog" aria-labelledby="pause-title">
+        <h1 id="pause-title">RUN PAUSED</h1>
+        <div class="dialog-stats-grid">
+          <div class="stat-box">
+            <span>Score</span>
+            <strong id="pause-score">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>₹ Coins</span>
+            <strong id="pause-coins">0</strong>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <button id="btn-toggle-music" class="glass-btn" type="button">
+            🎵 Music: ON
+          </button>
+          <button id="btn-toggle-sfx" class="glass-btn" type="button">
+            🔔 SFX: ON
+          </button>
+        </div>
+        <div class="dialog-actions">
+          <button id="btn-resume" class="primary-btn" type="button" autofocus>
+            ▶ Resume
+          </button>
+          <button id="btn-restart-pause" class="glass-btn" type="button">
+            ↻ Restart
+          </button>
+          <button id="btn-home-pause" class="glass-btn" type="button">
+            🏠 Street Menu
+          </button>
+        </div>
+      </dialog>
+
+      <dialog id="shop-dialog" closedby="any" aria-labelledby="shop-title">
+        <div class="dialog-head">
+          <h1 id="shop-title">BAZAAR &amp; CREW</h1>
+          <div class="dialog-currencies">
+            <span class="pill-stat coin">₹ <span id="shop-coins">0</span></span>
+            <button id="btn-close-shop" class="icon-btn" type="button" aria-label="Close Bazaar">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Bazaar sections">
+          <button type="button" class="tab-btn active" data-tab="crew" role="tab" aria-selected="true">
+            Runners
+          </button>
+          <button type="button" class="tab-btn" data-tab="boards" role="tab" aria-selected="false">
+            Desi Boards
+          </button>
+          <button type="button" class="tab-btn" data-tab="upgrades" role="tab" aria-selected="false">
+            Power-Ups
+          </button>
+        </div>
+
+        <div id="shop-list" class="shop-list"></div>
+      </dialog>
+
+      <dialog id="missions-dialog" closedby="any" aria-labelledby="missions-title">
+        <div class="dialog-head">
+          <h1 id="missions-title">STREET MISSIONS</h1>
+          <button id="btn-close-missions" class="icon-btn" type="button" aria-label="Close Missions">
+            ✕
+          </button>
+        </div>
+        <p class="dialog-desc">
+          Complete all 3 missions to permanently upgrade your Multiplier to
+          <strong id="missions-next-mult">2×</strong> and earn <strong>+1 🔑 Key</strong>!
+        </p>
+        <div id="missions-list" class="missions-list"></div>
+      </dialog>
+
+      <dialog id="revive-dialog" closedby="none" aria-labelledby="revive-title">
+        <h1 id="revive-title">CAUGHT BY HAWALDAR!</h1>
+        <p class="dialog-desc">Use a Chai Key to blast clear and keep running?</p>
+        <div class="revive-timer-track">
+          <div id="revive-timer-fill" class="revive-timer-fill"></div>
+        </div>
+        <div class="dialog-actions">
+          <button id="btn-revive-key" class="primary-btn" type="button" autofocus>
+            🔑 Save Me (1 Key · <span id="revive-keys-left">0</span> left)
+          </button>
+          <button id="btn-revive-skip" class="glass-btn" type="button">
+            End Run
+          </button>
+        </div>
+      </dialog>
+
+      <dialog id="gameover-dialog" aria-labelledby="gameover-title">
+        <div id="go-new-best" class="new-best-banner hidden">🏆 NEW HIGH SCORE!</div>
+        <h1 id="gameover-title">RUN COMPLETE</h1>
+        <div class="dialog-stats-grid">
+          <div class="stat-box">
+            <span>Final Score</span>
+            <strong id="go-score">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>₹ Coins</span>
+            <strong id="go-coins">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>Distance</span>
+            <strong id="go-distance">0m</strong>
+          </div>
+          <div class="stat-box">
+            <span>Best Score</span>
+            <strong id="go-best">0</strong>
+          </div>
+        </div>
+        <div id="go-missions-box" class="go-missions hidden"></div>
+        <div class="dialog-actions">
+          <button id="btn-play-again" class="primary-btn" type="button" autofocus>
+            ⚡ Run Again
+          </button>
+          <button id="btn-go-shop" class="glass-btn" type="button">
+            🛒 Bazaar
+          </button>
+          <button id="btn-go-home" class="glass-btn" type="button">
+            🏠 Menu
+          </button>
+        </div>
+      </dialog>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

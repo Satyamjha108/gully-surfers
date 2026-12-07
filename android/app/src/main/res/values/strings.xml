@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">GULLY SURFERS</string>
+    <string name="title_activity_main">GULLY SURFERS</string>
+    <string name="package_name">com.gullysurfers.india</string>
+    <string name="custom_url_scheme">com.gullysurfers.india</string>
+</resources>
