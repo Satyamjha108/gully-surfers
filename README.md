@@ -5,13 +5,19 @@
 **Live Website:** [https://satyamjha108.github.io/gully-surfers/](https://satyamjha108.github.io/gully-surfers/)
 **Android App (.apk):** [Download Gully Surfers APK (v1.0.0 · 5.1 MB)](https://github.com/Satyamjha108/gully-surfers/releases/download/v1.0.0/Gully-Surfers-v1.0.apk)
 
-An offline-capable 3D endless runner built with **TypeScript**, **Three.js**, **Vite**, and **Capacitor (Android)**—reverse-engineering *Subway Surfers*' exact 3-lane physics, chunk-spawning guarantees, chaser stumble loop, climbable bus roofs, and power-up progression, reimagined on vibrant Indian streets across **Mumbai**, **Old Delhi**, and **Jaipur**.
+An offline-capable 3D endless runner inspired by *Subway Surfers*, set on vibrant Indian streets across **Mumbai**, **Old Delhi**, and **Jaipur**—built with **TypeScript**, **Three.js**, **Vite**, and **Capacitor (Android)** featuring 3-lane physics, chunk-spawning guarantees, chaser stumble loop, climbable bus roofs, and power-up progression.
 
 ---
 
-## Reverse-Engineered Core Architecture
+## Screenshots & Gameplay
 
-| System | Subway Surfers Mechanic | Gully Surfers Implementation |
+![Gameplay Demo](assets/demo.gif)
+
+---
+
+## Core Architecture
+
+| System | Classic Runner Mechanic | Gully Surfers Implementation |
 | :--- | :--- | :--- |
 | **3-Lane Track & Physics** | Discrete `-1 / 0 / +1` lanes (`2.85m` spacing), fast exponential lateral damping with turn banking, jump + coyote time + airborne **Fast-Fall into Roll** | `GameEngine.ts` with `GRAVITY = -44`, `FAST_FALL_VEL = -35`, input buffering, and smooth ground/ramp/bus-roof height resolution |
 | **Climbable Vehicles & Ramps** | Sloped front ramps leading onto chained train roofs with rooftop coin trails | `bus_ramp` + chained `parked_bus` (Red **BEST**, Green **DTC**, Blue **Metro**) with walkable `BUS_ROOF_Y = 3.05m` roofs |
@@ -72,6 +78,31 @@ cd android
 ./gradlew assembleDebug
 ```
 The compiled APK is output to `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+---
+
+## Project Structure
+
+```text
+├── android/            # Capacitor Android project
+├── public/             # Static assets & generated audio
+├── releases/           # Prebuilt APK artifacts
+├── scripts/            # Audio generation pipeline (FluidSynth)
+├── src/
+│   ├── audio/          # Web Audio API polyphonic SFX engine
+│   ├── data/           # Sectors, runners, hoverboards & mission data
+│   ├── game/           # Three.js scene, 3-lane physics & track generator
+│   ├── ui/             # HUD, shop, missions & menus
+│   ├── main.ts         # App entry point
+│   ├── style.css       # UI styling
+│   └── types.ts        # Shared TypeScript interfaces
+├── capacitor.config.ts
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── LICENSE
+```
 
 ---
 
