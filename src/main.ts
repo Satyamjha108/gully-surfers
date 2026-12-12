@@ -372,9 +372,11 @@ introSplash.addEventListener('keydown', (e) => {
     dismissIntro();
   }
 });
+setTimeout(dismissIntro, 2200);
 
 // Menu bindings
-document.getElementById('btn-play')!.addEventListener('click', () => {
+document.getElementById('btn-play')!.addEventListener('click', (e) => {
+  (e.currentTarget as HTMLElement).blur();
   sound.playUiClick();
   engine.startRun();
 });
@@ -520,14 +522,19 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
 window.addEventListener('keydown', (e) => {
   if (e.repeat) return;
   if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+    e.preventDefault();
     engine.moveLane(-1);
   } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+    e.preventDefault();
     engine.moveLane(1);
   } else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+    e.preventDefault();
     engine.triggerJump();
   } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+    e.preventDefault();
     engine.triggerRoll();
   } else if (e.key === ' ') {
+    e.preventDefault();
     engine.activateHoverboard();
   } else if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
     if (!shopDialog.open && !missionsDialog.open && !gameoverDialog.open && !reviveDialog.open) {
