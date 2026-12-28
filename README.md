@@ -2,7 +2,7 @@
 
 **Made by Satyam Jha**
 
-**Live Website:** [https://satyamjha108.github.io/gully-surfers/](https://satyamjha108.github.io/gully-surfers/)
+**Live Website:** [https://satyamkumar.me/gully-surfers/](https://satyamkumar.me/gully-surfers/)
 **Android App (.apk):** [Download Gully Surfers APK (v1.0.0 · 5.1 MB)](https://github.com/Satyamjha108/gully-surfers/releases/download/v1.0.0/Gully-Surfers-v1.0.apk)
 
 An offline-capable 3D endless runner inspired by *Subway Surfers*, set on vibrant Indian streets across **Mumbai**, **Old Delhi**, and **Jaipur**—built with **TypeScript**, **Three.js**, **Vite**, and **Capacitor (Android)** featuring 3-lane physics, chunk-spawning guarantees, chaser stumble loop, climbable bus roofs, and power-up progression.
