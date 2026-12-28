@@ -52,7 +52,7 @@ function syncMenuUI(): void {
   menuCoins.textContent = save.totalCoins.toLocaleString();
   menuKeys.textContent = String(save.keys);
   menuMult.textContent = `${save.baseMultiplier}×`;
-  btnAudioToggle.textContent = save.musicEnabled || save.sfxEnabled ? '🔊' : '🔇';
+  btnAudioToggle.textContent = save.musicEnabled || save.sfxEnabled ? 'SND' : 'MUTE';
 
   for (const chip of sectorChips) {
     chip.classList.toggle('active', chip.dataset.sector === save.selectedSector);
@@ -60,10 +60,10 @@ function syncMenuUI(): void {
 }
 
 const POWERUP_ICONS: Record<PowerUpType, string> = {
-  magnet: '🧲 Magnet',
-  jetpack: '🚀 Jetpack',
-  shoes: '👟 Shoes',
-  multiplier: '⚡ 2× Boost',
+  magnet: 'MAGNET',
+  jetpack: 'JETPACK',
+  shoes: 'SHOES',
+  multiplier: '2× BOOST',
 };
 
 function renderHud(state: RunHudState): void {
@@ -95,7 +95,7 @@ function renderHud(state: RunHudState): void {
   hudPowerups.innerHTML = '';
   if (state.hoverboardRemaining > 0) {
     hudPowerups.appendChild(
-      makePowerChip('🛹 Board', state.hoverboardRemaining, state.hoverboardDuration),
+      makePowerChip('BOARD', state.hoverboardRemaining, state.hoverboardDuration),
     );
   }
   for (const p of state.activePowerUps) {
@@ -126,9 +126,9 @@ function makePowerChip(label: string, remaining: number, duration: number): HTML
   chip.className = 'power-chip';
   const pct = Math.max(0, Math.min(100, (remaining / Math.max(1, duration)) * 100));
   chip.innerHTML = `
-    <span style="font-size:0.78rem;font-weight:800;">${label}</span>
+    <span class="power-chip-label">${label}</span>
     <div class="power-bar"><div class="power-bar-fill" style="width:${pct.toFixed(1)}%"></div></div>
-    <span style="font-size:0.75rem;font-weight:700;">${Math.ceil(remaining)}s</span>
+    <span class="power-chip-time">${Math.ceil(remaining)}s</span>
   `;
   return chip;
 }
@@ -149,9 +149,9 @@ const engine = new GameEngine(stageEl, save, sound, {
 
     const goMissions = document.getElementById('go-missions-box')!;
     if (summary.missionsCompleted.length > 0 || summary.leveledUpMultiplier) {
-      const lines = summary.missionsCompleted.map((m) => `✅ Mission Complete: ${m}`);
+      const lines = summary.missionsCompleted.map((m) => `DONE · Mission Complete: ${m}`);
       if (summary.leveledUpMultiplier) {
-        lines.push(`🔥 Multiplier upgraded to ${save.baseMultiplier}× +1 🔑 Key!`);
+        lines.push(`UPGRADE · Multiplier ${save.baseMultiplier}× (+1 Key)`);
       }
       goMissions.innerHTML = lines.join('<br>');
       goMissions.classList.remove('hidden');
@@ -165,9 +165,9 @@ const engine = new GameEngine(stageEl, save, sound, {
 
 function syncAudioButtons(): void {
   document.getElementById('btn-toggle-music')!.textContent =
-    `🎵 Music: ${save.musicEnabled ? 'ON' : 'OFF'}`;
+    `Music: ${save.musicEnabled ? 'ON' : 'OFF'}`;
   document.getElementById('btn-toggle-sfx')!.textContent =
-    `🔔 SFX: ${save.sfxEnabled ? 'ON' : 'OFF'}`;
+    `SFX: ${save.sfxEnabled ? 'ON' : 'OFF'}`;
 }
 
 function renderShop(): void {
@@ -191,7 +191,7 @@ function renderShop(): void {
       btn.type = 'button';
       btn.className = 'shop-action-btn';
       if (selected) {
-        btn.textContent = '✓ Running';
+        btn.textContent = 'Running';
         btn.classList.add('equipped');
         btn.disabled = true;
       } else if (unlocked) {
@@ -228,7 +228,7 @@ function renderShop(): void {
     packCard.className = 'shop-card';
     packCard.innerHTML = `
       <div class="shop-card-info">
-        <div class="shop-card-title">🛹 +1 Desi Hoverboard (Owned: ${save.hoverboards})</div>
+        <div class="shop-card-title">+1 Desi Hoverboard (Owned: ${save.hoverboards})</div>
         <div class="shop-card-sub">Press Space or double-tap in-run to ride &amp; survive 1 crash!</div>
       </div>
     `;
@@ -264,7 +264,7 @@ function renderShop(): void {
       btn.type = 'button';
       btn.className = 'shop-action-btn';
       if (selected) {
-        btn.textContent = '✓ Equipped';
+        btn.textContent = 'Equipped';
         btn.classList.add('equipped');
         btn.disabled = true;
       } else if (unlocked) {
@@ -305,7 +305,7 @@ function renderShop(): void {
       card.className = 'shop-card';
       card.innerHTML = `
         <div class="shop-card-info">
-          <div class="shop-card-title">${def.icon} ${def.name} · Lv ${level}/${def.maxLevel}</div>
+          <div class="shop-card-title">${def.name} · Lv ${level}/${def.maxLevel}</div>
           <div class="shop-card-sub">${def.description}</div>
         </div>
       `;
@@ -349,7 +349,7 @@ function renderMissions(): void {
     card.className = 'mission-card';
     card.innerHTML = `
       <div class="mission-top">
-        <span>${done ? '✅ ' : ''}${m.title}</span>
+        <span>${done ? '[DONE] ' : ''}${m.title}</span>
         <span>${val}/${m.target}</span>
       </div>
       <div class="mission-bar"><div class="mission-bar-fill" style="width:${pct.toFixed(1)}%"></div></div>
